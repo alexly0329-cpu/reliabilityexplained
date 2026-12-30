@@ -1,0 +1,40 @@
+/* Reliability Explained palette: yellow top bar, blue everywhere else. Our own shades, not sampled from any organization. */
+:root{--foot:34px;--bar-ink:#0d2a5c;--on:#fff;--on2:#d7e5ff;--forest:#ffd02e;
+  --bg:#e2edfb;--card:#f8fbff;--paper:#e2edfb;--ink:#0d2a5c;--muted:#4d6791;--acid:#1d5bd6;--acid-h:#174cb6;--line:#b3caea;--line-strong:#b3caea;--tint:#d3e3f8;--tag:#c9dcf6;
+  --pill-bg:#fcfdff;--grid-line:#0d2a5c14;--edge:#0d2a5c;--c1:#1d5bd6;--c0:#9db7da;--risk-h:#c8372f;--risk-e:#ee8a2c;--risk-n:#a5c0e4}
+:root[data-theme=dark]{--forest:#ffd02e;--bg:#0a1b3c;--card:#0f254f;--paper:#0a1b3c;--ink:#e8f0ff;--muted:#a3bbe2;--acid:#3f7ff2;--acid-h:#5a93f7;--line:#27447a;--line-strong:#27447a;--tint:#14305f;--tag:#1b3b72;
+  --pill-bg:#183563;--grid-line:#ffffff0d;--edge:#a3bbe2;--c1:#6ba0ff;--c0:#5673a3;--risk-h:#e0554b;--risk-e:#f29a45;--risk-n:#7391bd}
+.topbar{color:var(--bar-ink);border-bottom:2px solid var(--bar-ink)}
+.topbar .iconbtn,.topbar .search,.topbar .search kbd{border-color:#0d2a5c80;color:var(--bar-ink)}
+.brand{font-weight:600}.brand .mark{width:28px;height:28px;flex:none}.drawer .brand{letter-spacing:.14em}.search{min-width:0}
+:root[data-theme=dark] .topbar .mark .gone{fill:#1d5bd6}
+.mark .hold{fill:currentColor}.mark .gone{fill:var(--acid)}
+.chip.s,.btn.primary,.cbtn.play,.dot.cur i,.lesson-link.cur,.seg button[aria-pressed=true],.acc.inner[open]>summary{border-color:var(--acid);box-shadow:none}
+.tag.CASE{color:var(--card)}:root[data-theme=dark] .tag.CASE{color:#fff}
+.foot{height:var(--foot);display:flex;align-items:center;justify-content:center;padding:0 16px 8px;font-size:12.5px;color:var(--muted);text-align:center}
+
+.scene .flow .dash{stroke-width:var(--lw,5)}.scene .flow{--fc:var(--heat,#e8a33a)}
+
+@media(min-width:861px){.layout.fit{height:calc(100dvh - 69px - var(--foot))}.layout.sql{height:calc(100dvh - 68px - var(--foot))}}
+@media(max-width:560px){.topbar{gap:10px}.iconbtn{flex:none}}
+@media(max-width:860px){.foot{height:auto;padding:18px 16px}}
+
+/* risk tiles */
+.riskmap{width:100%;height:auto}
+.hx polygon{stroke:var(--obj-edge);stroke-width:1.6;stroke-linejoin:round}
+.hx.H{--f:var(--risk-h)}.hx.E{--f:var(--risk-e)}.hx.N{--f:var(--risk-n)}
+.hx .tp{fill:var(--f)}.hx .sl{fill:color-mix(in srgb,var(--f) 78%,#000)}.hx .sr{fill:color-mix(in srgb,var(--f) 60%,#000)}
+.viz .hx text{fill:#0d2a5c;font-family:var(--mono);font-weight:600;pointer-events:none}.viz .hx.H text{fill:#fff}
+.hx:hover .tp{filter:brightness(1.1)}
+.viz .big{font-size:20px;font-weight:600}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:26px;align-items:center}
+.tally{display:grid;gap:10px}.tally div{padding:8px 14px 10px;border:1px solid var(--line);border-left:8px solid var(--risk-n)}.tally .H{border-left-color:var(--risk-h)}.tally .E{border-left-color:var(--risk-e)}
+.tally b{display:block;font-size:44px;font-weight:400;letter-spacing:-.05em;line-height:1.05}.tally span{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.mapwrap{grid-template-columns:minmax(0,1fr);gap:12px}.tally{grid-template-columns:repeat(3,1fr);gap:6px}.tally div{padding:5px 8px 7px;border-left-width:5px}.tally b{font-size:28px}.tally span{font-size:12.5px}}
+/* board.css styles .key for join chips; keep that off the "Key idea" callout */
+.callout.key{display:block;padding:14px 16px;border:0;border-left:2px solid var(--ink);border-radius:0;background:var(--tint)}
+.learn li.got i{background:var(--ink);border-color:var(--ink)}
+
+.step-body a,.sources a{color:var(--c1);text-underline-offset:2px}
+.sources{border-top:1px solid var(--line);padding:9px 0;font-size:13px}.sources summary{cursor:pointer;color:var(--muted)}.sources a{display:block;padding:7px 0 0;line-height:1.4}
+.viz .day{fill:var(--tint)}.viz .day.on{fill:color-mix(in srgb,var(--c1) 30%,var(--card))}.viz .day.last{fill:var(--c1)}.viz .dn{font-size:12px;fill:var(--ink)}.viz .dn.last{fill:var(--card);font-weight:700}
